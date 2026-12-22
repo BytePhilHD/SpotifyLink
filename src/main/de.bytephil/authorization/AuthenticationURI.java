@@ -3,7 +3,11 @@ package authorization;
 import java.awt.Desktop;
 import java.io.IOException;
 import java.net.URI;
+import java.security.SecureRandom;
+import java.util.Base64;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 
 import enums.MessageType;
 import main.Main;
@@ -22,25 +26,47 @@ public class AuthenticationURI {
             .setClientSecret(CLIENT_SECRET)
             .setRedirectUri(redirectUri)
             .build();
-    private static final AuthorizationCodeUriRequest authorizationCodeUriRequest = spotifyApi.authorizationCodeUri()
-            .scope("user-read-currently-playing,user-modify-playback-state,user-read-playback-state")
-            .show_dialog(true)
-            .build();
+
+    private static final SecureRandom RANDOM = new SecureRandom();
+    /** The states of all links that were handed out and not used yet. */
+    private static final Set<String> PENDING_STATES = ConcurrentHashMap.newKeySet();
+
+    /**
+     * Every link carries its own random state, which Spotify hands back after the login. Links
+     * only go to the console and to logged in admins, so a known state proves that the login
+     * was started by one of them.
+     */
+    private static AuthorizationCodeUriRequest createRequest() {
+        byte[] bytes = new byte[32];
+        RANDOM.nextBytes(bytes);
+        String state = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+        PENDING_STATES.add(state);
+        return spotifyApi.authorizationCodeUri()
+                .scope("user-read-currently-playing,user-modify-playback-state,user-read-playback-state")
+                .state(state)
+                .show_dialog(true)
+                .build();
+    }
+
+    /** Whether the state belongs to a link from this server. Every state is accepted only once. */
+    public static boolean consumeState(String state) {
+        return state != null && PENDING_STATES.remove(state);
+    }
 
     public static void authorizationCodeUri_Sync() {
-        final URI uri = authorizationCodeUriRequest.execute();
+        final URI uri = createRequest().execute();
 
         browser(uri.toString());
         Console.printout("Link to authenticate: " + uri.toString(), MessageType.INFO);
     }
 
     public static String getAuthorizationURL() {
-        return authorizationCodeUriRequest.execute().toString();
+        return createRequest().execute().toString();
     }
 
     public static void authorizationCodeUri_Async() {
         try {
-            final CompletableFuture<URI> uriFuture = authorizationCodeUriRequest.executeAsync();
+            final CompletableFuture<URI> uriFuture = createRequest().executeAsync();
 
             // Thread free to do other tasks...
 

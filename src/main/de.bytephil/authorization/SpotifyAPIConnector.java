@@ -68,7 +68,8 @@ public class SpotifyAPIConnector {
     private ArtistSimplified[] currentTrackArtists = null;
     private String currentAlbumCover = null;
 
-    public static void authorizationCode_Sync(String code1) {
+    /** Returns whether an account is connected afterwards. */
+    public static boolean authorizationCode_Sync(String code1) {
         try {
             final AuthorizationCodeCredentials authorizationCodeCredentials = spotifyApi.authorizationCode(code1)
                     .build().execute();
@@ -81,12 +82,13 @@ public class SpotifyAPIConnector {
 
             Console.printout("Authentication successful!", MessageType.INFO);
             Main.setStartingUp(false);
+            return true;
         } catch (IOException | SpotifyWebApiException | ParseException e) {
             if (e.getMessage() != null && e.getMessage().contains("Authorization code expired")) {
-                refreshToken();
-            } else {
-                Console.printError("Error at SpotifyAPIConnector", MessageType.ERROR, e);
+                return refreshToken();
             }
+            Console.printError("Error at SpotifyAPIConnector", MessageType.ERROR, e);
+            return false;
         }
     }
 

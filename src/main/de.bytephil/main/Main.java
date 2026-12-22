@@ -129,9 +129,13 @@ public class Main {
                 Console.printout("Authentication connected", MessageType.INFO);
             });
             ws.onMessage(ctx -> {
-                String message = ctx.message().replace("?", "").replace("code=", "");
-                SpotifyAPIConnector.authorizationCode_Sync(message);
-                ctx.send(sessionCode);
+                // Anybody can connect here, so the session code is only sent after a login that
+                // was started from a link of this server and accepted by Spotify.
+                if (authenticate(ctx.message())) {
+                    ctx.send(sessionCode);
+                } else {
+                    ctx.closeSession();
+                }
             });
         });
 
@@ -295,6 +299,22 @@ public class Main {
                 }
             });
         });
+    }
+
+    private static boolean authenticate(String message) {
+        final JSONObject login;
+        try {
+            login = new JSONObject(message);
+        } catch (JSONException e) {
+            Console.printout("Refused a Spotify login: malformed request.", MessageType.WARNING);
+            return false;
+        }
+        if (!AuthenticationURI.consumeState(login.optString("state", null))) {
+            Console.printout("Refused a Spotify login: it was not started from a valid link of this server.",
+                    MessageType.WARNING);
+            return false;
+        }
+        return SpotifyAPIConnector.authorizationCode_Sync(login.optString("code"));
     }
 
     /** Answers a single client with the state it would otherwise have to wait for. */

@@ -67,6 +67,9 @@ function connect() {
     byId("offline").hidden = true;
     // Ask for the current state once. Everything after that is pushed by the server.
     send("refresh");
+    if (searchUnsent) {
+      sendSearch();
+    }
     if (page.onOpen) {
       page.onOpen();
     }
@@ -244,8 +247,15 @@ let addingSong = null;
 let lastQuery = null;
 let lastResults = null;
 
+// Set while a search waits for the connection. Only for searches that were never sent: a search
+// the server fails on closes the connection, so repeating it would reconnect in a loop.
+let searchUnsent = false;
+
 function setupSearch() {
   setStatus(SEARCH_HINT);
+  // Somebody may have been typing before this script was loaded.
+  updateSearchLayout();
+  searchUnsent = currentQuery() !== "";
 
   // Debounced, so holding down a key does not trigger one Spotify search per character.
   searchInput.addEventListener("input", () => {
@@ -286,6 +296,7 @@ function clearSearch() {
   clearTimeout(searchDebounceTimer);
   clearTimeout(searchTimer);
   searchTimer = null;
+  searchUnsent = false;
   searchInput.value = "";
   showSongs([]);
   updateSearchLayout();
@@ -308,9 +319,12 @@ function sendSearch() {
     return;
   }
   if (!send("search", query)) {
-    failSearch("Keine Verbindung. Versuch es gleich noch einmal.");
+    searchUnsent = true;
+    showSongs([]);
+    setStatus("Keine Verbindung. Die Suche startet, sobald sie wieder steht.");
     return;
   }
+  searchUnsent = false;
   lastQuery = query.toLowerCase();
   lastResults = null;
   showSearchLoading();
