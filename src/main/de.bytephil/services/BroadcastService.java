@@ -246,10 +246,14 @@ public final class BroadcastService {
                 ? new JSONObject().put("Not-playing", true)
                 : new JSONObject(trackInfo.toString());
 
+        // Lets a client tell "nothing is playing" apart from "switched off by the admin".
+        payload.put("active", Main.isPlaybackActive());
+
         if (userType == UserType.ADMIN) {
             String userName = Main.spotifyConnector.getUserName();
             payload.put("user", userName == null ? "Unbekannt" : userName);
             payload.put("sessionCode", Main.sessionCode);
+            payload.put("running", Main.isRunning());
         } else {
             payload.put("user", "Unbekannt");
         }

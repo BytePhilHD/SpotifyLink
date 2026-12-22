@@ -71,6 +71,11 @@ public class Main {
         return isRunning && !startingUp;
     }
 
+    /** Whether the admin has the display and the song requests switched on. */
+    public static boolean isRunning() {
+        return isRunning;
+    }
+
     private static boolean isRunning = true;
 
     @lombok.Setter

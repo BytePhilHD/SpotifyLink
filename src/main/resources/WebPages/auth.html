@@ -1,45 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Spotify Link</title>
-  </head>
-  <body>
-    <h1>Thanks, your account should now be authenticated!</h1>
-    <h3>You can now close this tab</h3>
-    <h3>Or click <a href="/">here</a> to go back to the main page</h3>
+<html lang="de">
 
-    <script>
-      window.onload = setupWebSocket;
-      let codeSent = false;
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#16181b" />
+  <title>Partykeller Music – Spotify verbinden</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&amp;display=swap" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
 
-      function setupWebSocket() {
-        if (location.protocol === "http:") {
-          ws = new WebSocket(
-            "ws://" + location.hostname + ":" + location.port + "/auth"
-          );
-        } else {
-          ws = new WebSocket(
-            "wss://" + location.hostname + ":" + location.port + "/auth"
-          );
-        }
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Partykeller <b>Music</b></a>
+    <a class="toplink" href="/">Hauptseite</a>
+  </header>
 
-        ws.onopen = (openEvent) => {
-          console.log("INFO - Connection to Server established!");
-          const code = new URLSearchParams(location.search).get("code");
-          if (code && !codeSent) {
-            codeSent = true;
-            ws.send(code);
-          }
-        };
-        ws.onmessage = (messageEvent) => {
-          window.location.href = "/?" + messageEvent.data;
-        }
-        ws.onclose = (closeEvent) => {};
-        ws.onerror = (errorEvent) => {
-          console.log("Server Error!");
-        };
+  <main class="page step" aria-live="polite">
+    <h1 id="auth-title">Spotify wird verbunden …</h1>
+    <p class="step-lead" id="auth-text">Du wirst gleich zur Hauptseite weitergeleitet.</p>
+  </main>
+
+  <footer class="footer">© 2026 <a href="https://bytephil.de">BytePhil.de</a></footer>
+
+  <script>
+    const code = new URLSearchParams(location.search).get("code");
+    let done = false;
+
+    function showError() {
+      if (done) {
+        return;
       }
-    </script>
-  </body>
+      document.getElementById("auth-title").textContent = "Verbindung zu Spotify fehlgeschlagen";
+      document.getElementById("auth-text").textContent =
+        "Melde dich als Admin an und wähle dein Spotify-Konto noch einmal aus.";
+    }
+
+    if (code) {
+      const protocol = location.protocol === "http:" ? "ws://" : "wss://";
+      const ws = new WebSocket(protocol + location.host + "/auth");
+      ws.onopen = () => ws.send(code);
+      ws.onmessage = (messageEvent) => {
+        done = true;
+        location.href = "/?" + messageEvent.data;
+      };
+      ws.onclose = showError;
+    } else {
+      showError();
+    }
+  </script>
+</body>
+
 </html>
