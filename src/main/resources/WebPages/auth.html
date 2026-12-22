@@ -27,7 +27,9 @@
   <footer class="footer">© 2026 <a href="https://bytephil.de">BytePhil.de</a></footer>
 
   <script>
-    const code = new URLSearchParams(location.search).get("code");
+    const params = new URLSearchParams(location.search);
+    const code = params.get("code");
+    const state = params.get("state");
     let done = false;
 
     function showError() {
@@ -39,14 +41,15 @@
         "Melde dich als Admin an und wähle dein Spotify-Konto noch einmal aus.";
     }
 
-    if (code) {
+    if (code && state) {
       const protocol = location.protocol === "http:" ? "ws://" : "wss://";
       const ws = new WebSocket(protocol + location.host + "/auth");
-      ws.onopen = () => ws.send(code);
+      ws.onopen = () => ws.send(JSON.stringify({ code: code, state: state }));
       ws.onmessage = (messageEvent) => {
         done = true;
         location.href = "/?" + messageEvent.data;
       };
+      // The server closes the connection without an answer when it refuses the login.
       ws.onclose = showError;
     } else {
       showError();
