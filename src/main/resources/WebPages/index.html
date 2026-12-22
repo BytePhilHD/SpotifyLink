@@ -1,197 +1,95 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
 
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
-    <title>Partykeller Music</title>
-    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css" />
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css?family=Lato:300,400,700,300italic,400italic,700italic&amp;display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Abhaya+Libre&amp;display=swap" />
-    <link rel="stylesheet" href="assets/css/Articles-Badges-images.css" />
-    <link rel="stylesheet" href="assets/css/Footer-Dark-icons.css" />
-    <link rel="stylesheet" href="assets/css/untitled.css" />
-    <style>
-        body { min-height: 100vh; margin: 0 !important; }
-        #searchbar { display: block; width: min(375px, calc(100% - 32px)) !important; margin: 24px auto; }
-        .content-page { min-height: 520px; }
-        @media (min-width: 992px) {
-            .content-page { max-width: 1100px; }
-            .content-page > .row { display: flex; flex-direction: column; align-items: center; }
-            .search-section, .queue-section, .help-section { width: 100%; max-width: 900px; }
-            #song-selection-container, #queueContent { max-width: 620px; margin-left: auto; margin-right: auto; }
-            .queue-section { margin-top: 32px; }
-            #queueToggle { display: block; margin-left: auto; margin-right: auto; }
-        }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#16181b" />
+  <title>Partykeller Music</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&amp;display=swap" />
+  <link rel="stylesheet" href="assets/css/app.css" />
 </head>
 
-<body class="text-center" style="background: var(--bs-body-color); margin-bottom: -1081px">
-    <nav class="navbar navbar-light navbar-expand bg-light navigation-clean" style="margin-top: 0px">
-        <div class="container">
-            <a class="navbar-brand" href="#" style="font-family: Lato, sans-serif"><span
-                    style="color: rgb(255, 255, 255)">Partykeller </span><strong><span
-                        style="color: rgb(255, 255, 255)">Music</span></strong></a><button data-bs-toggle="collapse"
-                class="navbar-toggler" data-bs-target="#navcol-1"></button>
-            <div class="collapse navbar-collapse" id="navcol-1" style="color: var(--bs-indigo)">
-                <a class="btn btn-primary ms-auto" role="button" href="/login.html"
-                    style="background: var(--bs-body-color); border-style: none"><strong>Admin</strong></a>
-            </div>
-            <header style="
-            margin-left: 11px;
-            color: var(--bs-indigo);
-            background: var(--bs-indigo);
-          "></header>
-        </div>
-    </nav>
-    <header class="text-center text-white masthead" style="
-        background: var(--bs-body-color);
-        padding-bottom: 0px;
-        margin-top: 0px;
-        margin-bottom: 0px;
-        height: 593px;
-      ">
-        <picture style="width: 275px; height: 275px"><img id="song-albumImageUrl" style="
-            width: 300px;
-            height: 300px;
-            margin-bottom: 19px;
-            padding-top: 0px;
-            margin-top: -75px;
-          " /></picture>
-        <style>
-            #song-albumImageUrl {
-                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2),
-                    0 0 30px rgba(255, 0, 0, 0.4), 0 0 30px rgba(0, 255, 0, 0.4),
-                    0 0 30px rgba(0, 0, 255, 0.4);
-                border-radius: 10px;
-            }
-        </style>
-        <div class="container">
-            <div class="row">
-                <div class="col-xl-9 mx-auto position-relative" style="margin-bottom: 4px">
-                    <h1 id="song-name" class="mb-5" style="
-                padding: 10px;
-                padding-bottom: 0px;
-                margin-bottom: 94px;
-                height: 60px;
-                font-size: 29px;
-              ">
-                        Lade Song...
-                    </h1>
-                    <h1 id="song-artists" class="mb-5" style="
-                padding-bottom: 0px;
-                margin-bottom: 94px;
-                height: 40px;
-                font-size: 23px;
-                color: rgb(201, 201, 201);
-              ">
-                        Lade Künstler...
-                    </h1>
-                </div>
-            </div>
-        </div>
-    </header>
-    <div class="overlay" style="background: rgba(18, 18, 18, 255)"></div>
-    <input class="border-0" type="search" id="searchbar" style="
-        background: rgb(52, 58, 64);
-        text-align: left;
-        width: 375px;
-        height: 34px;
-        color: var(--bs-light);
-        border: 1px solid var(--bs-body-color);
-        border-radius: 1px;
-        padding-left: 10px;
-      " placeholder=" Nach Song suchen" />
-    <div class="overlay" style="background: rgba(18, 18, 18, 255)"></div>
-    <div class="container content-page py-4 py-xl-5">
-        <div class="row gy-4 row-cols-1 row-cols-md-2 row-cols-xl-3">
-            <div class="search-section col" style="margin-top: 0px;">
-                <div class="col">
-                    <p id="song-added" style="
-                color: var(--bs-orange);
-                font-size: 25px;
-                height: 16.5px;
-                font-weight: bold;
-              "></p>
-                </div>
-                <div id="song-selection-container"></div>
-            </div>
-            <div class="queue-section row">
-                <div class="col">
-                    <div style="height: 100px;"></div>
-                    <button class="btn btn-secondary" type="button" id="queueToggle"
-                        style="width: 360px; text-align: left; background: rgb(52, 58, 64); color: var(--bs-light);">
-                        Warteschlange <span id="queueArrow" style="float: right;">&#9660;</span>
-                    </button>
-                    <div id="queueContent" style="display: none; margin-top: 20px;">
-                        <div id="queue-container"></div>
-                    </div>
-                </div>
-            </div>
-            <div style="height: 50px;"></div>
-            <div class="help-section row">
-                <div class="col">
-                    <div id="help" class="col" style="height: 197.837px">
-                        <p style="color: rgb(212, 218, 223); font-size: 23px">
-                            HILFE / INFO<br />
-                        </p>
-                        <p style="color: #a4c7ed; font-size: 13px">
-                            Oben siehst du den aktuell laufenden Song mit den zugehörigen
-                            Interpreten und dem albumImageUrl.&nbsp;<br />Bei der Suche kannst du nach
-                            einem Song suchen (Spotify) und den gewünschten aus den drei Möglichkeiten
-                            mit dem Button "Wählen" in die Warteschlange packen. Falls der
-                            Button orange ist, wurde der Song bereits gewünscht.<br />Tipp für Suche:
-                            Hinter den Titel den Künstler schreiben
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
+<body>
+  <div class="ambient" aria-hidden="true"><img id="ambient-cover" alt="" /></div>
+  <p class="offline" id="offline" role="status" hidden>Verbindung unterbrochen, verbinde neu …</p>
 
+  <header class="topbar">
+    <a class="brand" href="">Partykeller <b>Music</b></a>
+    <a class="toplink" href="/login.html">Admin</a>
+  </header>
+
+  <!-- Shown instead of the player while there is no valid session code. -->
+  <main class="page step" id="code-page" hidden>
+    <h1>Session-Code eingeben</h1>
+    <p class="step-lead">Damit siehst du, was gerade läuft, und kannst dir Songs wünschen. Den Code bekommst du vom Host.</p>
+    <form id="code-form">
+      <label class="sr-only" for="code-input">Session-Code</label>
+      <input class="field field-code" id="code-input" type="text" autocomplete="off" autocapitalize="characters"
+        spellcheck="false" enterkeyhint="go" aria-describedby="code-error" />
+      <p class="field-error" id="code-error" role="alert" hidden></p>
+      <button class="btn btn-primary" type="submit">Beitreten</button>
+    </form>
+  </main>
+
+  <main class="page page-split" id="player-page" hidden>
+    <section class="now" aria-label="Aktueller Song">
+      <a class="cover" id="song-link" aria-label="In Spotify öffnen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
+        <img id="song-cover" alt="" />
+      </a>
+      <div class="now-text" aria-live="polite">
+        <h1 class="now-title" id="song-name">Lade Song …</h1>
+        <p class="now-artists" id="song-artists"></p>
+      </div>
+    </section>
+
+    <div>
+      <form class="search" id="search-form" role="search">
+        <label class="sr-only" for="searchbar">Song suchen</label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-4-4" />
+        </svg>
+        <input class="field" id="searchbar" type="search" placeholder="Song oder Künstler" autocomplete="off"
+          autocorrect="off" spellcheck="false" enterkeyhint="search" />
+        <button class="btn btn-icon search-clear" id="search-clear" type="button" aria-label="Suche leeren" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </form>
+      <p class="status" id="search-status" role="status"></p>
+      <ul id="search-results"></ul>
+
+      <details class="queue" id="queue">
+        <summary>
+          Warteschlange
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </summary>
+        <p class="queue-empty" id="queue-empty">Lade Warteschlange …</p>
+        <ul id="queue-list"></ul>
+      </details>
     </div>
-    <footer class="text-center bg-dark" style="color: #343a40; background: var(--bs-pink)">
-        <div class="container text-white py-4 py-lg-5" style="background: #343a40; height: 113px">
-            <p>
-                Developed by&nbsp;<a href="https://bytephil.de" style="text-align: left">BytePhil.de</a>
-            </p>
-            <p class="text-muted mb-0">Copyright © 2026 BytePhil.de</p>
-        </div>
-    </footer>
-    <section class="showcase"></section>
+  </main>
 
-    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
-    <script src="assets/script/mainpage.js"></script>
+  <footer class="footer">© 2026 <a href="https://bytephil.de">BytePhil.de</a></footer>
+
+  <script src="assets/script/common.js"></script>
+  <script src="assets/script/mainpage.js"></script>
 </body>
-<script>
-    function createSongDiv(id, name, artists, albumImageUrl, buttonText, buttonId) {
-        return `
-            <div class="p-4" style="height: 90px">
-                <div class="d-flex">
-                    <img class="rounded-circle flex-shrink-0 me-3 fit-albumImageUrl" id="${id}-albumImageUrl" width="50" height="50" src="${albumImageUrl}" />
-                    <div>
-                        <p class="fw-bold mb-0" id="${id}-name" style="color: var(--bs-blue); text-align: left; width: 175px; font-size: 15px;">
-                            ${name}
-                        </p>
-                        <p class="text-muted mb-0" id="${id}-artists" style="text-align: left; font-size: 14px; width: 175px;">
-                            ${artists}
-                        </p>
-                    </div>
-                    ${buttonText ? `<button class="btn btn-primary" id="${buttonId}" type="button" style="text-align: left; height: 42px;">
-                        ${buttonText}
-                    </button>` : ''}
-                </div>
-            </div>
-        `;
-    }
-
-    const songSelectionContainer = document.getElementById('song-selection-container');
-    const queueContainer = document.getElementById('queue-container');
-
-    for (let i = 1; i <= 3; i++) {
-        songSelectionContainer.innerHTML += createSongDiv(`search-${i}`, 'Song-Name', 'Song-Artists', 'https://cdn.bootstrapstudio.io/placeholders/1400x800.png', 'Wählen', `search-${i}-button`);
-        queueContainer.innerHTML += createSongDiv(`queue-${i}`, 'Läd Name', 'Läd Artist', 'https://cdn.bootstrapstudio.io/placeholders/1400x800.png', '', '');
-    }
-</script>
 
 </html>
